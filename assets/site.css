@@ -393,6 +393,36 @@ strong { font-weight: 650; }
   .menu { display: none; }
 }
 
+/* Language links: in the header from 1080px; in the menu and the footer at every width. */
+
+.lang-link--header { display: none; }
+
+@media (min-width: 1080px) {
+  .lang-link--header {
+    display: inline-block;
+    padding: 0.45rem 0.2rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .lang-link--header:hover { color: var(--ink); }
+}
+
+.nav a { white-space: nowrap; }
+
+h1, h2, h3 { overflow-wrap: break-word; }
+
+.lang-note {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--bg-2);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 /* Buttons and links */
 
 .btn {
@@ -471,12 +501,27 @@ strong { font-weight: 650; }
   .btn--header { padding: 0.45rem 0.8rem; }
 }
 
-@media (max-width: 359px) {
-  .btn--header {
-    line-height: 1.15;
-    white-space: normal;
+/* Narrow phones: the wordmark steps aside (screen readers still get it) so the button stays on one line. */
+@media (max-width: 374px) {
+  .site-header .logo > span:not(.logo__mark) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
+
+@media (max-width: 480px) {
+  .btn--lg {
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* text-wrap-style, not the text-wrap shorthand: that would also undo nowrap on the header button. */
+.btn { text-wrap-style: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -700,7 +745,7 @@ strong { font-weight: 650; }
 .msg__who {
   display: block;
   margin-bottom: 2px;
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 650;
   opacity: 0.68;
 }
@@ -755,7 +800,11 @@ strong { font-weight: 650; }
   box-shadow: var(--shadow-sm);
   font-size: 0.875rem;
   font-weight: 550;
-  white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .float { white-space: nowrap; }
 }
 
 .dot {
@@ -851,7 +900,12 @@ strong { font-weight: 650; }
   color: var(--muted);
 }
 
-.breadcrumbs a { color: var(--muted); }
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--muted);
+}
 .breadcrumbs a:hover { color: var(--ink); }
 
 /* Cards */
@@ -1009,6 +1063,7 @@ strong { font-weight: 650; }
   background: var(--card);
   color: var(--ink);
   font: 550 1rem/1.2 var(--font);
+  text-wrap-style: balance;
   cursor: pointer;
 }
 
@@ -1271,6 +1326,10 @@ strong { font-weight: 650; }
 
 .cta-card .actions { justify-content: center; }
 .cta-card p { margin: 1.25rem 0 0; }
+
+@media (max-width: 480px) {
+  .cta-card { padding-inline: 1rem; }
+}
 
 /* Booking */
 

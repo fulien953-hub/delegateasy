@@ -8,21 +8,34 @@ Plain HTML, CSS and two small scripts. No build step, no framework, system fonts
 
 | URL | File | What it's for |
 |---|---|---|
-| `/` | `index.html` | Hero with the call-assistant demo, the three automations, the AI call assistant, quick poll, the call, team, FAQ |
+| `/` | `index.html` | Hero with the call-assistant demo, the three automations, the AI call assistant, quick poll, the call, FAQ |
 | `/owner-approvals/` | `owner-approvals/index.html` | Owner approval follow-up (topic `approvals`) |
 | `/ohio-deadlines/` | `ohio-deadlines/index.html` | Ohio repair and deposit deadlines (topic `deadlines`) |
 | `/3-day-notice/` | `3-day-notice/index.html` | 3-day notices (topic `notice`) |
 | `/book/` | `book/index.html` | Google Calendar booking page, embedded, plus a note form |
 | `/thanks/` | `thanks/index.html` | Thank-you page (`?booked=1` or `?via=form`); not indexed |
-| `/about/` | `about/index.html` | Team, how we work, company details, accessibility |
+| `/about/` | `about/index.html` | Why this niche, how we work, company details, accessibility |
 | `/privacy/` | `privacy/index.html` | Privacy Policy |
 | `/terms/` | `terms/index.html` | Terms of Use |
 | `/cookies/` | `cookies/index.html` | Cookie Policy |
 | any missing URL | `404.html` | GitHub Pages serves it for broken links |
 | `/robots.txt` | `robots.txt` | Lets search engines crawl everything and points to the sitemap |
-| `/sitemap.xml` | `sitemap.xml` | The nine public pages (not `/thanks/` or the 404) |
+| `/sitemap.xml` | `sitemap.xml` | The 18 public pages, English and Russian (not the thanks pages or the 404) |
+| `/ru/…` | `ru/` | Russian version, see below |
 
 The AI call assistant has its own section on the home page (`/#call-assistant`), linked from the menu, and its own booking topic (`calls`).
+
+## Russian version
+
+`/ru/` mirrors the English pages for Russian-speaking visitors. Every page links to its counterpart: "Русский" / "English" in the header (desktop), in the menu and in the footer, plus `hreflang` tags in `<head>`.
+
+- It names no country or state: no Ohio, no Ohio Revised Code, no US-only "3-day notice". Two pages get neutral addresses: `/ohio-deadlines/` → `/ru/deadlines/`, `/3-day-notice/` → `/ru/notices/`. The other pages keep their English address under `/ru/`.
+- The legal pages are translations for convenience; a line at the top says the English version is the one that counts. The Russian Terms point to the English version for governing law instead of naming a state.
+- **Don't edit files in `ru/` by hand.** They're generated from the English pages by `tools/build_ru.py`, which lives outside this repo next to the link-preview template, with the translations in `tools/ru/*.json`. After changing an English page: `python -I tools\build_ru.py extract` lists texts without a translation, translate them, then `python -I tools\build_ru.py build` rewrites `ru/` (and the language links in the English pages).
+- `assets/events.js` switches its own texts (booking topic, email draft, form status line) to Russian on pages with `<html lang="ru">`, and keeps `/ru/book/` and `/ru/thanks/` working.
+- `/ru/book/` asks Google for its Russian booking page (`hl=ru`); the booking itself is the same calendar.
+- Link previews for the Russian pages are in `assets/og/ru/`.
+- Analytics events are the same in both languages; the page path tells them apart.
 
 ## Assets
 
@@ -49,7 +62,7 @@ grep -rn "REPLACE_ME\|TBD\|\[Last name\]" --include=*.html --include=*.js .
 
 ## Still to add later
 
-- Photos, last names and LinkedIn links for George and Egor. The team cards show first names and initials for now. Put a photo in `assets/img/` and replace the initial with `<img src="/assets/img/george.jpg" alt="George …" width="104" height="104">` inside `.avatar`.
+- The team block (names and roles) is off the home page and `/about/` for now. Its styles (`.team`, `.person`, `.avatar`) are still in `site.css` for when it comes back with photos, last names and LinkedIn links.
 - Analytics IDs (see the table above).
 - Legal review: the Privacy Policy, Terms of Use and Cookie Policy, whether a cookie banner is needed for your audience, and the Ohio Revised Code references (5321.07, 5321.16, 1923.04) on the home cards, `/ohio-deadlines/` and `/3-day-notice/`.
 - Check that the copy matches the product: the site says the call assistant introduces itself as an AI assistant, emails a summary, and that reminders go by email (no texts).
@@ -127,4 +140,4 @@ From the repo root: `python -m http.server 8080`, then open http://localhost:808
 - GitHub Pages runs Jekyll here, so Markdown files you add to this repo get published as pages on delegateasy.com. Keep internal notes somewhere else.
 - No testimonials, case studies, client logos, result numbers or product screenshots until they are real.
 - Every image needs alt text that says what's in it.
-- A new page also needs: a title and description, OG tags and an image, breadcrumbs plus the `BreadcrumbList` block in `<head>`, and a line in `sitemap.xml`.
+- A new page also needs: a title and description, OG tags and an image, breadcrumbs plus the `BreadcrumbList` block in `<head>`, a line in `sitemap.xml`, and its Russian counterpart (add it to `PAGES` in `tools/build_ru.py`).

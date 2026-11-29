@@ -1,5 +1,5 @@
 /* Delegateasy: keeps the tags from a LinkedIn DM link (utm_*, ref) for the whole visit
-   and adds them, plus the page's topic, to every link to /book/.
+   and adds them, plus the page's topic, to every link to /book/ (and /ru/book/).
    Link format and placeholders: see README.md. */
 (function () {
   'use strict';
@@ -58,7 +58,7 @@
   }
 
   function decorate() {
-    document.querySelectorAll('a[href^="/book/"]').forEach(function (link) {
+    document.querySelectorAll('a[href^="/book/"], a[href^="/ru/book/"]').forEach(function (link) {
       link.setAttribute('href', withParams(link.getAttribute('href'), link.getAttribute('data-topic')));
     });
     document.querySelectorAll('form[data-attr-fields]').forEach(function (form) {

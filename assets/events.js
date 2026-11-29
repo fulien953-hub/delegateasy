@@ -13,13 +13,37 @@
   var GA4_ID = '';
   var SITE_HOSTS = ['delegateasy.com', 'www.delegateasy.com'];
 
-  var TOPICS = {
+  /* Russian pages live under /ru/ with <html lang="ru">; texts this file writes follow suit. */
+  var LANG = /^ru\b/i.test(document.documentElement.lang || '') ? 'ru' : 'en';
+  var PREFIX = LANG === 'ru' ? '/ru' : '';
+
+  var TOPICS = LANG === 'ru' ? {
+    approvals: 'Согласования с собственниками',
+    deadlines: 'Контроль сроков',
+    notice: 'Уведомления арендаторам',
+    calls: 'ИИ-ассистент для звонков',
+    other: 'Что-то другое'
+  } : {
     approvals: 'Owner approvals',
     deadlines: 'Ohio deadlines',
     notice: '3-day notices',
     calls: 'AI call assistant',
     other: 'Something else'
   };
+
+  var TEXT = LANG === 'ru' ? {
+    subject: 'Сообщение с delegateasy.com: ',
+    topic: 'Тема: ',
+    opened: 'Должно открыться ваше почтовое приложение с заполненным письмом. Если не открылось, напишите на team@delegateasy.com.'
+  } : {
+    subject: 'Note from delegateasy.com: ',
+    topic: 'Topic: ',
+    opened: "Your email app should open with the note filled in. If it didn't, write to team@delegateasy.com."
+  };
+
+  function onThanksPage() {
+    return location.pathname === PREFIX + '/thanks/';
+  }
 
   /* Umami is cookie-free. It only counts on the live domain (data-domains). */
   function loadUmami() {
@@ -30,7 +54,7 @@
     script.setAttribute('data-website-id', UMAMI_WEBSITE_ID);
     script.setAttribute('data-domains', SITE_HOSTS.join(','));
     /* The query string of /thanks/ stays out of analytics. */
-    if (location.pathname === '/thanks/') script.setAttribute('data-exclude-search', 'true');
+    if (onThanksPage()) script.setAttribute('data-exclude-search', 'true');
     document.head.appendChild(script);
   }
 
@@ -88,7 +112,7 @@
     window.gtag('config', GA4_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: urlForGoogle(location.href, location.pathname === '/thanks/'),
+      page_location: urlForGoogle(location.href, onThanksPage()),
       page_referrer: urlForGoogle(document.referrer, false)
     });
     var script = document.createElement('script');
@@ -187,11 +211,11 @@
       });
       var thanks = pulse.querySelector('[data-pulse-thanks]');
       if (!thanks) return;
-      var link = thanks.querySelector('a[href^="/book/"]');
+      var link = thanks.querySelector('a[href^="' + PREFIX + '/book/"]');
       if (link && vote !== 'none' && vote !== 'other') {
         link.setAttribute('data-topic', vote);
         link.setAttribute('data-umami-event-topic', vote);
-        if (window.daAttr) link.setAttribute('href', window.daAttr.withParams('/book/', vote));
+        if (window.daAttr) link.setAttribute('href', window.daAttr.withParams(PREFIX + '/book/', vote));
       }
       thanks.hidden = false;
       thanks.focus();
@@ -270,7 +294,7 @@
       callback: function (event) {
         var data = (event && event.detail && event.detail.data) || {};
         bookingCompleted(data.uid, 'embed', topic).then(function () {
-          location.assign('/thanks/?booked=1' + (topic ? '&topic=' + encodeURIComponent(topic) : ''));
+          location.assign(PREFIX + '/thanks/?booked=1' + (topic ? '&topic=' + encodeURIComponent(topic) : ''));
         });
       }
     });
@@ -314,15 +338,15 @@
           fields.name.value.trim() + (company ? ', ' + company : ''),
           fields.email.value.trim(),
           '',
-          'Topic: ' + (TOPICS[topic] || topic)
+          TEXT.topic + (TOPICS[topic] || topic)
         ].join('\n');
-        var subject = 'Note from delegateasy.com: ' + (TOPICS[topic] || TOPICS.other);
+        var subject = TEXT.subject + (TOPICS[topic] || TOPICS.other);
         track('form_submit', { topic: topic });
         location.href = action.split('?')[0] + '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(body);
         var status = form.querySelector('[data-form-status]');
         if (status) {
-          status.textContent = "Your email app should open with the note filled in. If it didn't, write to team@delegateasy.com.";
+          status.textContent = TEXT.opened;
           status.hidden = false;
         }
         return;
