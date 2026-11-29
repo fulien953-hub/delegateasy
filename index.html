@@ -1,646 +1,345 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Delegateasy — AI Business Process Automation</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #0a0a0a;
-    --white: #f5f3ee;
-    --gold: #c9a84c;
-    --gold-light: #e8c96a;
-    --gray: #6b6b6b;
-    --gray-light: #e8e4dd;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegateasy: the follow-ups your PMS doesn't do</title>
+<meta name="description" content="Owner approval follow-ups, Ohio deadline tracking, 3-day notices and an AI call assistant for small Ohio property management offices.">
+<link rel="canonical" href="https://delegateasy.com/">
+<meta name="theme-color" content="#fbfbf9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delegateasy">
+<meta property="og:title" content="The follow-ups your PMS doesn't do, done for you">
+<meta property="og:description" content="Owner approvals, Ohio deadlines, 3-day notices and an AI call assistant for small Ohio property management offices.">
+<meta property="og:url" content="https://delegateasy.com/">
+<meta property="og:image" content="https://delegateasy.com/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Delegateasy: the follow-ups your PMS doesn't do, done for you">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/attribution.js"></script>
+<script defer src="/assets/events.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Delegateasy",
+  "legalName": "Brandboost LLC",
+  "url": "https://delegateasy.com/",
+  "email": "team@delegateasy.com",
+  "description": "Automations and an AI call assistant for small property management offices in Ohio.",
+  "areaServed": {
+    "@type": "State",
+    "name": "Ohio"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "OH",
+    "addressCountry": "US"
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 28px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
-  }
-
-  .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .logo span { color: var(--gold); }
-
-  nav a.cta-nav {
-    font-size: 13px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    padding: 10px 24px;
-    transition: all 0.3s ease;
-  }
-
-  nav a.cta-nav:hover {
-    background: var(--gold);
-    color: var(--black);
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    padding: 0 60px;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
-  }
-
-  .hero-line {
-    position: absolute;
-    top: 0;
-    right: 280px;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2), transparent);
-  }
-
-  .hero-content {
-    max-width: 700px;
-    position: relative;
-    z-index: 2;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeUp 1s ease forwards 0.3s;
-  }
-
-  .hero-tag {
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 6vw, 82px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-desc {
-    font-size: 17px;
-    line-height: 1.8;
-    color: rgba(245,243,238,0.65);
-    max-width: 520px;
-    margin-bottom: 52px;
-  }
-
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--gold);
-    color: var(--black);
-    text-decoration: none;
-    padding: 18px 36px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--gold-light);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-  }
-
-  .hero-cta:hover::before { transform: translateX(0); }
-  .hero-cta span { position: relative; z-index: 1; }
-
-  .hero-cta-arrow {
-    position: relative;
-    z-index: 1;
-    transition: transform 0.3s ease;
-  }
-
-  .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
-
-  .hero-number {
-    position: absolute;
-    right: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: 'Playfair Display', serif;
-    font-size: 180px;
-    font-weight: 900;
-    color: rgba(201,168,76,0.04);
-    line-height: 1;
-    user-select: none;
-    z-index: 1;
-  }
-
-  /* DIVIDER */
-  .divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
-    margin: 0 60px;
-  }
-
-  /* WHAT WE DO */
-  .section {
-    padding: 120px 60px;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .section-tag::before {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 24px;
-  }
-
-  h2 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .section-desc {
-    font-size: 17px;
-    line-height: 1.8;
-    color: rgba(245,243,238,0.6);
-    max-width: 560px;
-    margin-bottom: 72px;
-  }
-
-  /* SERVICES */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 72px;
-  }
-
-  .service-card {
-    background: rgba(245,243,238,0.03);
-    border: 1px solid rgba(245,243,238,0.07);
-    padding: 48px 40px;
-    position: relative;
-    transition: all 0.4s ease;
-    overflow: hidden;
-  }
-
-  .service-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gold);
-    transition: width 0.4s ease;
-  }
-
-  .service-card:hover { background: rgba(201,168,76,0.05); }
-  .service-card:hover::before { width: 100%; }
-
-  .service-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    font-weight: 900;
-    color: rgba(201,168,76,0.15);
-    margin-bottom: 24px;
-    line-height: 1;
-  }
-
-  .service-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    line-height: 1.2;
-  }
-
-  .service-text {
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(245,243,238,0.55);
-  }
-
-  /* HOW IT WORKS */
-  .how-section {
-    padding: 120px 60px;
-    background: rgba(245,243,238,0.02);
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-    margin-top: 72px;
-  }
-
-  .step {
-    position: relative;
-  }
-
-  .step::after {
-    content: '→';
-    position: absolute;
-    right: -24px;
-    top: 8px;
-    color: var(--gold);
-    opacity: 0.4;
-    font-size: 20px;
-  }
-
-  .step:last-child::after { display: none; }
-
-  .step-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 0.2em;
-    margin-bottom: 20px;
-  }
-
-  .step-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
-
-  .step-text {
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(245,243,238,0.5);
-  }
-
-  /* WHY */
-  .why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .why-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-
-  .stat-box {
-    background: rgba(245,243,238,0.03);
-    border: 1px solid rgba(245,243,238,0.07);
-    padding: 40px 32px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 52px;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .stat-label {
-    font-size: 13px;
-    color: rgba(245,243,238,0.5);
-    letter-spacing: 0.05em;
-    line-height: 1.4;
-  }
-
-  /* CTA SECTION */
-  .cta-section {
-    padding: 120px 60px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
-  }
-
-  .cta-section h2 {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 24px;
-    position: relative;
-  }
-
-  .cta-section p {
-    font-size: 17px;
-    color: rgba(245,243,238,0.55);
-    margin-bottom: 48px;
-    position: relative;
-  }
-
-  .cta-email {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    padding: 18px 48px;
-    transition: all 0.3s ease;
-    position: relative;
-  }
-
-  .cta-email:hover {
-    background: var(--gold);
-    color: var(--black);
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 40px 60px;
-    border-top: 1px solid rgba(245,243,238,0.08);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .footer-logo span { color: var(--gold); }
-
-  .footer-copy {
-    font-size: 13px;
-    color: rgba(245,243,238,0.3);
-  }
-
-  .footer-email {
-    font-size: 13px;
-    color: var(--gold);
-    text-decoration: none;
-    letter-spacing: 0.05em;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 900px) {
-    nav { padding: 24px 24px; }
-    .hero { padding: 0 24px; }
-    .section { padding: 80px 24px; }
-    .how-section { padding: 80px 24px; }
-    .cta-section { padding: 80px 24px; }
-    footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
-    .divider { margin: 0 24px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .step::after { display: none; }
-    .why-grid { grid-template-columns: 1fr; gap: 48px; }
-    h1 { font-size: 42px; }
-    .hero-number { display: none; }
-  }
-</style>
+}
+</script>
 </head>
 <body>
-
-<nav>
-  <a href="#" class="logo">Delegate<span>easy</span></a>
-  <a href="mailto:team@delegateasy.com" class="cta-nav">Get in Touch</a>
-</nav>
-
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-line"></div>
-  <div class="hero-content">
-    <div class="hero-tag">AI Business Process Automation</div>
-    <h1>Free Your Team<br>For What <em>Matters</em></h1>
-    <p class="hero-desc">We replace repetitive manual operations with intelligent AI systems — reducing cost, increasing speed, and letting your people focus on work that truly requires human judgment.</p>
-    <a href="mailto:team@delegateasy.com" class="hero-cta">
-      <span>Start the Conversation</span>
-      <span class="hero-cta-arrow">→</span>
-    </a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/"><span class="logo__mark" aria-hidden="true">D</span><span>Delegateasy</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/owner-approvals/" data-umami-event="offer_approvals_click" data-umami-event-location="nav">Owner approvals</a>
+      <a href="/ohio-deadlines/" data-umami-event="offer_deadlines_click" data-umami-event-location="nav">Ohio deadlines</a>
+      <a href="/3-day-notice/" data-umami-event="offer_notice_click" data-umami-event-location="nav">3-day notices</a>
+      <a href="/#call-assistant">Call assistant</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="btn btn--primary btn--header" href="/book/" data-umami-event="cta_book_click" data-umami-event-location="header">Book a 15-min call</a>
+    <details class="menu">
+      <summary><span class="menu__icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></summary>
+      <nav class="menu__panel" aria-label="Main">
+        <a href="/owner-approvals/" data-umami-event="offer_approvals_click" data-umami-event-location="nav">Owner approvals</a>
+        <a href="/ohio-deadlines/" data-umami-event="offer_deadlines_click" data-umami-event-location="nav">Ohio deadlines</a>
+        <a href="/3-day-notice/" data-umami-event="offer_notice_click" data-umami-event-location="nav">3-day notices</a>
+        <a href="/#call-assistant">Call assistant</a>
+        <a href="/about/">About</a>
+      </nav>
+    </details>
   </div>
-  <div class="hero-number">AI</div>
-</section>
+</header>
 
-<div class="divider"></div>
-
-<section class="section">
-  <div class="section-tag">What We Do</div>
-  <h2>Intelligent Automation<br>for <em>Everyday Operations</em></h2>
-  <p class="section-desc">Most businesses lose thousands of hours each year to processes that can be fully automated. We identify those processes, design AI-powered workflows, and deploy them — so you don't have to.</p>
-
-  <div class="services-grid">
-    <div class="service-card fade-up">
-      <div class="service-num">01</div>
-      <div class="service-title">Process Audit & Mapping</div>
-      <p class="service-text">We analyze your current workflows to identify where time, money, and human effort are being spent on tasks that AI can handle better and faster.</p>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-num">02</div>
-      <div class="service-title">Custom AI Workflow Design</div>
-      <p class="service-text">We build tailored automation systems — from document processing and client communication to scheduling, reporting, and internal coordination.</p>
-    </div>
-    <div class="service-card fade-up">
-      <div class="service-num">03</div>
-      <div class="service-title">Integration & Deployment</div>
-      <p class="service-text">We implement the solution directly into your existing tools. No disruption to your team. No learning curve. Just results from day one.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="how-section">
-  <div class="section-tag">How It Works</div>
-  <h2>Four Steps to a <em>Leaner</em> Operation</h2>
-
-  <div class="steps">
-    <div class="step fade-up">
-      <div class="step-num">01</div>
-      <div class="step-title">Discovery Call</div>
-      <p class="step-text">We start with a conversation. You tell us how your business operates — we listen for where automation can create the most impact.</p>
-    </div>
-    <div class="step fade-up">
-      <div class="step-num">02</div>
-      <div class="step-title">Process Analysis</div>
-      <p class="step-text">We map your internal workflows and identify the highest-value automation opportunities — ranked by time saved and cost reduced.</p>
-    </div>
-    <div class="step fade-up">
-      <div class="step-num">03</div>
-      <div class="step-title">Build & Test</div>
-      <p class="step-text">We design and deploy your AI automation system, testing it thoroughly before it ever touches your live operations.</p>
-    </div>
-    <div class="step fade-up">
-      <div class="step-num">04</div>
-      <div class="step-title">Launch & Optimize</div>
-      <p class="step-text">We go live and monitor performance. As your business evolves, we refine and expand your automation stack accordingly.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section">
-  <div class="why-grid">
-    <div class="fade-up">
-      <div class="section-tag">Why It Works</div>
-      <h2>The Cost of<br><em>Doing It Manually</em></h2>
-      <p class="section-desc">Every hour your team spends on repetitive tasks is an hour not spent on strategy, clients, or growth. Automation does not replace your people — it elevates them.</p>
-      <p style="font-size:15px; line-height:1.8; color:rgba(245,243,238,0.5);">We work with businesses that are serious about operational efficiency. Our solutions are built for longevity — not quick fixes that break when your business scales.</p>
-    </div>
-    <div class="why-stats fade-up">
-      <div class="stat-box">
-        <div class="stat-num">60%</div>
-        <div class="stat-label">Average reduction in time spent on manual tasks</div>
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <div class="hero__text">
+        <p class="eyebrow">For small property management offices in Ohio</p>
+        <h1>The follow-ups your PMS doesn't do, <span class="soft">done for you.</span></h1>
+        <p class="lead">Delegateasy chases owners on stalled approvals, tracks Ohio repair and deposit deadlines, keeps 3-day notices on schedule, and its <strong>AI call assistant</strong> picks up your office line when your team can't.</p>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="/book/" data-umami-event="cta_book_click" data-umami-event-location="hero">Book a 15-min call</a>
+          <a class="link-more" href="#problems">See how it works</a>
+        </div>
+        <p class="hero__note">15 minutes with George. Free, no pitch.</p>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">3×</div>
-        <div class="stat-label">Faster execution of recurring operational workflows</div>
+
+      <figure class="hero-visual">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__island" aria-hidden="true"></div>
+            <div class="call__head">
+              <span class="call__avatar" aria-hidden="true">AI</span>
+              <span class="call__title"><strong>Call assistant</strong><span>Office line &middot; 0:42</span></span>
+              <span class="call__live">Live</span>
+            </div>
+            <ol class="transcript" role="list">
+              <li class="msg msg--in"><span class="msg__who">Caller</span>Hi, the kitchen sink in unit 14B is leaking again.</li>
+              <li class="msg msg--out"><span class="msg__who">Assistant</span>Thanks for calling. I'm the office's AI assistant. I've opened a repair request for 14B. Is water still running?</li>
+              <li class="msg msg--in"><span class="msg__who">Caller</span>Yes, slowly, under the cabinet.</li>
+              <li class="msg msg--out"><span class="msg__who">Assistant</span>Got it. I've marked it urgent and emailed your maintenance coordinator the details.</li>
+            </ol>
+            <div class="call__bar"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Listening</div>
+          </div>
+        </div>
+        <div class="float float--a" aria-hidden="true"><span class="dot dot--ok"></span>Repair request logged &middot; 14B</div>
+        <div class="float float--b" aria-hidden="true"><span class="dot"></span>Owner approval: reminder sent</div>
+        <div class="float float--c" aria-hidden="true"><span class="dot"></span>Deposit due in 6 days &middot; 7A</div>
+        <div class="float float--d" aria-hidden="true"><span class="dot dot--ok"></span>3-day notice served &middot; day 1 of 3</div>
+        <figcaption class="hero-visual__caption">Example call. Unit numbers and details are illustrative.</figcaption>
+      </figure>
+
+      <ul class="stats" role="list">
+        <li><strong>Ohio</strong><span>repair and deposit deadlines built in</span></li>
+        <li><strong>Email</strong><span>every handoff lands in your inbox</span></li>
+        <li><strong>Your PMS</strong><span>stays where it is</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="problems" aria-labelledby="problems-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2 id="problems-title">Three follow-ups. <span class="soft">Your PMS doesn't do them.</span></h2>
+        <p class="lead">Each one works around the software your office already uses.</p>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">30%</div>
-        <div class="stat-label">Average reduction in operational costs</div>
+      <div class="cards" data-offer-grid>
+        <article class="card" data-offer="approvals">
+          <span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6.5A1.5 1.5 0 0 0 5 7.5v12A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 6H16"/><path d="m9 13.5 2 2 4-4"/></svg></span>
+          <h3>Owner approval follow-up</h3>
+          <p class="card__problem">The estimate is over the owner's limit. The owner hasn't replied. The tenant is calling again.</p>
+          <p class="card__would">We chase the owner for you: reminders, escalation to your property manager, and a clock on the repair.</p>
+          <p class="card__who">For maintenance coordinators and property managers.</p>
+          <div class="card__links">
+            <a class="link-more" href="/owner-approvals/" data-umami-event="offer_approvals_click" data-umami-event-location="home_card">How it works<span class="visually-hidden">: owner approval follow-up</span></a>
+            <a class="btn btn--ghost" href="/book/" data-topic="approvals" data-umami-event="offer_approvals_book" data-umami-event-location="home_card">Talk to us about this<span class="visually-hidden">: owner approval follow-up</span></a>
+          </div>
+        </article>
+        <article class="card" data-offer="deadlines">
+          <span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="3"/><path d="M12 13.7V15l.9.7"/></svg></span>
+          <h3>Ohio deadline tracker</h3>
+          <p class="card__problem">Written repair notice: a reasonable time to fix it, 30 days at most. Move-out: 30 days to return the deposit with an itemized list.</p>
+          <p class="card__would">We track Ohio deadlines from the dates already in your PMS and warn you before they slip.</p>
+          <p class="card__who">For property managers, bookkeepers, and the broker who carries the risk.</p>
+          <div class="card__links">
+            <a class="link-more" href="/ohio-deadlines/" data-umami-event="offer_deadlines_click" data-umami-event-location="home_card">How it works<span class="visually-hidden">: Ohio deadline tracker</span></a>
+            <a class="btn btn--ghost" href="/book/" data-topic="deadlines" data-umami-event="offer_deadlines_book" data-umami-event-location="home_card">Talk to us about this<span class="visually-hidden">: Ohio deadline tracker</span></a>
+          </div>
+        </article>
+        <article class="card" data-offer="notice">
+          <span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span>
+          <h3>3-day notice tracker</h3>
+          <p class="card__problem">A mistake in a 3-day notice can push your eviction case back.</p>
+          <p class="card__would">We keep notices on your attorney's template and track service dates. Your broker and attorney still make every call.</p>
+          <p class="card__who">For property managers and the admin who serves notices.</p>
+          <div class="card__links">
+            <a class="link-more" href="/3-day-notice/" data-umami-event="offer_notice_click" data-umami-event-location="home_card">How it works<span class="visually-hidden">: 3-day notice tracker</span></a>
+            <a class="btn btn--ghost" href="/book/" data-topic="notice" data-umami-event="offer_notice_book" data-umami-event-location="home_card">Talk to us about this<span class="visually-hidden">: 3-day notice tracker</span></a>
+          </div>
+        </article>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">Custom-built for your existing tools and systems</div>
+      <script>
+        /* Shuffle the cards on every load so the first slot doesn't win just by being first.
+           Runs inline, before the cards are painted. events.js reports data-position. */
+        (function (grid) {
+          if (!grid) return;
+          var cards = Array.prototype.slice.call(grid.children);
+          for (var i = cards.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+          }
+          cards.forEach(function (card, index) {
+            var position = String(index + 1);
+            grid.appendChild(card);
+            card.setAttribute('data-position', position);
+            card.querySelectorAll('[data-umami-event]').forEach(function (el) {
+              el.setAttribute('data-umami-event-position', position);
+            });
+          });
+        })(document.querySelector('[data-offer-grid]'));
+      </script>
+    </div>
+  </section>
+
+  <section class="section section--band" id="call-assistant" aria-labelledby="calls-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">AI call assistant</p>
+        <h2 id="calls-title">Every call picked up. <span class="soft">Even when your office can't.</span></h2>
+        <p class="lead">The assistant answers your office line when your team is busy or away. It tells callers it's an AI assistant, takes the details, and emails the right person a summary.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-5.3 5.3a1.5 1.5 0 0 0 2.1 2.1l5.3-5.3a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.1-.4-.4-2.1z"/></svg></span><div><h3>Repair requests</h3><p>Unit, issue and urgency, written down and sent to maintenance.</p></div></div>
+        <div class="feature"><span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><div><h3>Owner calls</h3><p>A short summary for the property manager, so nobody calls back blind.</p></div></div>
+        <div class="feature"><span class="icon-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5.5h14A1.5 1.5 0 0 1 20.5 7v8.5A1.5 1.5 0 0 1 19 17h-9l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></svg></span><div><h3>Everything else</h3><p>Messages for the right person instead of a voicemail inbox.</p></div></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary btn--lg" href="/book/" data-topic="calls" data-umami-event="cta_book_click" data-umami-event-location="call_assistant" data-umami-event-topic="calls">Ask about the call assistant</a>
       </div>
     </div>
+  </section>
+
+  <section class="section" id="pulse" aria-labelledby="pulse-title" data-pulse hidden>
+    <div class="container narrow">
+      <div class="pulse">
+        <p class="eyebrow">Quick question</p>
+        <h2 id="pulse-title">Which of these cost your office time last month?</h2>
+        <p class="muted small">One click. Anonymous, no email needed.</p>
+        <div class="chips" role="group" aria-labelledby="pulse-title">
+          <button type="button" class="chip" data-vote="approvals" aria-pressed="false">Owner approvals</button>
+          <button type="button" class="chip" data-vote="deadlines" aria-pressed="false">Ohio deadlines</button>
+          <button type="button" class="chip" data-vote="notice" aria-pressed="false">3-day notices</button>
+          <button type="button" class="chip" data-vote="calls" aria-pressed="false">Missed calls</button>
+          <button type="button" class="chip" data-vote="none" aria-pressed="false">None of these</button>
+          <button type="button" class="chip" data-vote="other" aria-pressed="false">Something else</button>
+        </div>
+        <div class="pulse__thanks" data-pulse-thanks tabindex="-1" hidden>
+          <p>Thanks. Want to talk it through?</p>
+          <a class="btn btn--primary" href="/book/" data-umami-event="cta_book_click" data-umami-event-location="pulse">Book a 15-min call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="call-title">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The call</p>
+          <h2 id="call-title">15 minutes. <span class="soft">No slides, no pitch.</span></h2>
+          <ul class="checklist" role="list">
+            <li>We ask how your office handles approvals, deadlines, notices and calls today, and which software you use.</li>
+            <li>You see how the automations and the call assistant would fit your office.</li>
+            <li>You get a straight answer on whether it's worth it for an office your size.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="/book/" data-umami-event="cta_book_click" data-umami-event-location="call_block">Book a 15-min call</a>
+          </div>
+        </div>
+        <div class="receipt">
+          <div class="receipt__inner">
+            <p class="receipt__label">Your intro call</p>
+            <dl>
+              <div class="receipt__row"><dt>Length</dt><dd>15 min</dd></div>
+              <div class="receipt__row"><dt>With</dt><dd>George</dd></div>
+              <div class="receipt__row"><dt>Cost</dt><dd class="ok">Free</dd></div>
+              <div class="receipt__row"><dt>Commitment</dt><dd>None</dd></div>
+            </dl>
+          </div>
+          <p class="receipt__foot">Times show in your time zone</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The team</p>
+        <h2 id="team-title">Two people. <span class="soft">One niche: Ohio property managers.</span></h2>
+        <p class="lead">We've studied how small Ohio offices run: who approves what, where owner approvals stall, and which state deadlines carry real risk.</p>
+      </div>
+      <div class="team">
+        <div class="person">
+          <span class="avatar" aria-hidden="true">G</span>
+          <div><h3>George</h3><p>Talks to property managers. If you book a call, you'll talk to George.</p></div>
+        </div>
+        <div class="person">
+          <span class="avatar" aria-hidden="true">E</span>
+          <div><h3>Egor</h3><p>Builds the automations and the call assistant.</p></div>
+        </div>
+      </div>
+      <a class="link-card" href="/about/"><span><strong>More about us</strong><span>Why Ohio, how we work, company details</span></span><span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">What people <span class="soft">usually ask.</span></h2>
+      </div>
+      <div class="faq">
+        <details data-faq="access">
+          <summary>Do you need access to AppFolio or Buildium?</summary>
+          <div class="faq__answer"><p>We agree on the minimum access we need before we set anything up. For the call itself, we only need 15 minutes of your time.</p></div>
+        </details>
+        <details data-faq="price">
+          <summary>What does it cost?</summary>
+          <div class="faq__answer"><p>It depends on your office and which automations you need. We'll go through it on the call, which is free and doesn't commit you to anything.</p></div>
+        </details>
+        <details data-faq="calls">
+          <summary>Do callers know they're talking to an AI?</summary>
+          <div class="faq__answer"><p>Yes. The call assistant introduces itself as your office's AI assistant at the start of every call.</p></div>
+        </details>
+        <details data-faq="legal">
+          <summary>Is this legal advice?</summary>
+          <div class="faq__answer"><p>No. For deadlines and notices we track dates and keep your attorney's templates. Decisions stay with your licensed broker and your attorney.</p></div>
+        </details>
+        <details data-faq="data">
+          <summary>What happens to what I tell you?</summary>
+          <div class="faq__answer"><p>We use it to reply to you and to plan the setup for your office. We don't sell it or share it for marketing. Details are in our <a href="/privacy/">Privacy Policy</a>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="final-title">
+    <div class="container">
+      <div class="cta-card">
+        <span class="icon-sq icon-sq--ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.2l1.5 4-2 1.3a11 11 0 0 0 6.9 6.9l1.3-2 4 1.5v2.2a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+        <h2 id="final-title">15 minutes. <span class="soft">Tell us how your office handles it today.</span></h2>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="/book/" data-umami-event="cta_book_click" data-umami-event-location="final">Book a 15-min call</a>
+        </div>
+        <p class="small muted">or email <a href="mailto:team@delegateasy.com" data-umami-event="email_click" data-umami-event-location="final">team@delegateasy.com</a>. George replies within one business day.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <a class="logo" href="/"><span class="logo__mark" aria-hidden="true">D</span><span>Delegateasy</span></a>
+      <ul class="footer-links" role="list">
+        <li><a href="/owner-approvals/" data-umami-event="offer_approvals_click" data-umami-event-location="footer">Owner approvals</a></li>
+        <li><a href="/ohio-deadlines/" data-umami-event="offer_deadlines_click" data-umami-event-location="footer">Ohio deadlines</a></li>
+        <li><a href="/3-day-notice/" data-umami-event="offer_notice_click" data-umami-event-location="footer">3-day notices</a></li>
+        <li><a href="/#call-assistant">Call assistant</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__fine">
+      <p>Call examples on this site show how the call assistant works. Unit numbers, names and details in them are illustrative.</p>
+      <p>&copy; 2026 Brandboost LLC &middot; delegateasy.com &middot; <a href="mailto:team@delegateasy.com" data-umami-event="email_click" data-umami-event-location="footer">team@delegateasy.com</a></p>
+      <ul class="footer-legal" role="list">
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+      </ul>
+    </div>
   </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="cta-section">
-  <div class="section-tag" style="justify-content:center; margin-bottom:24px;">
-    <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
-    Ready to Start
-    <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
-  </div>
-  <h2>Let's Build Something<br><em>That Works For You</em></h2>
-  <p>Tell us about your business and we'll identify exactly where AI automation can make the biggest difference.</p>
-  <a href="mailto:team@delegateasy.com" class="cta-email">team@delegateasy.com</a>
-</section>
-
-<footer>
-  <a href="#" class="footer-logo">Delegate<span>easy</span></a>
-  <span class="footer-copy">© 2026 Delegateasy. All rights reserved.</span>
-  <a href="mailto:team@delegateasy.com" class="footer-email">team@delegateasy.com</a>
 </footer>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 100);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-</script>
-
 </body>
 </html>
