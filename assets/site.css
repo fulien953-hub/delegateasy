@@ -1207,6 +1207,64 @@ h1, h2, h3 { overflow-wrap: break-word; }
   font-size: 0.9375rem;
 }
 
+/* Russian site: where it helps (one card per kind of business) and the chat example */
+
+.spheres {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .spheres { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .spheres { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sphere {
+  padding: 1.5rem 1.6rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+
+.sphere h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.sphere ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+
+.sphere li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.sphere li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-visual.chat-visual {
+  margin: 0 auto;
+  min-height: 0;
+}
+
 /* Team */
 
 .team {

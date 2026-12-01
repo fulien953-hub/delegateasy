@@ -17,12 +17,12 @@
   var LANG = /^ru\b/i.test(document.documentElement.lang || '') ? 'ru' : 'en';
   var PREFIX = LANG === 'ru' ? '/ru' : '';
 
+  /* The Russian site is its own universal version with its own topics. */
   var TOPICS = LANG === 'ru' ? {
-    approvals: 'Согласования с собственниками',
-    deadlines: 'Контроль сроков',
-    notice: 'Уведомления арендаторам',
+    chatbot: 'Чат-бот',
     calls: 'ИИ-ассистент для звонков',
-    other: 'Что-то другое'
+    automation: 'Автоматизация под задачу',
+    other: 'Другое'
   } : {
     approvals: 'Owner approvals',
     deadlines: 'Ohio deadlines',
@@ -222,6 +222,15 @@
     });
   }
 
+  /* The phone menu is a <details>: close it after a tap on a link to a section of the same page. */
+  function initMenu() {
+    document.querySelectorAll('details.menu .menu__panel a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        link.closest('details').open = false;
+      });
+    });
+  }
+
   function initFaq() {
     document.querySelectorAll('details[data-faq]').forEach(function (details) {
       details.addEventListener('toggle', function () {
@@ -364,6 +373,7 @@
     mirrorClicksToGoogle();
     initCardViews();
     initPulse();
+    initMenu();
     initFaq();
     initBookTopic();
     initCalendar();

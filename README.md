@@ -20,22 +20,27 @@ Plain HTML, CSS and two small scripts. No build step, no framework, system fonts
 | `/cookies/` | `cookies/index.html` | Cookie Policy |
 | any missing URL | `404.html` | GitHub Pages serves it for broken links |
 | `/robots.txt` | `robots.txt` | Lets search engines crawl everything and points to the sitemap |
-| `/sitemap.xml` | `sitemap.xml` | The 18 public pages, English and Russian (not the thanks pages or the 404) |
-| `/ru/…` | `ru/` | Russian version, see below |
+| `/sitemap.xml` | `sitemap.xml` | The 14 public pages: 9 English, 5 Russian (not the thanks pages or the 404) |
+| `/ru/…` | `ru/` | Russian site, see below |
 
 The AI call assistant has its own section on the home page (`/#call-assistant`), linked from the menu, and its own booking topic (`calls`).
 
 ## Russian version
 
-`/ru/` mirrors the English pages for Russian-speaking visitors. Every page links to its counterpart: "Русский" / "English" in the header (desktop), in the menu and in the footer, plus `hreflang` tags in `<head>`.
+`/ru/` is a separate Russian site for any kind of business, not a translation of the English pages. It shows what we build (AI call assistants, chat bots, automation for a client's own task) and how we work.
 
-- It names no country or state: no Ohio, no Ohio Revised Code, no US-only "3-day notice". Two pages get neutral addresses: `/ohio-deadlines/` → `/ru/deadlines/`, `/3-day-notice/` → `/ru/notices/`. The other pages keep their English address under `/ru/`.
-- The legal pages are translations for convenience; a line at the top says the English version is the one that counts. The Russian Terms point to the English version for governing law instead of naming a state.
-- **Don't edit files in `ru/` by hand.** They're generated from the English pages by `tools/build_ru.py`, which lives outside this repo next to the link-preview template, with the translations in `tools/ru/*.json`. After changing an English page: `python -I tools\build_ru.py extract` lists texts without a translation, translate them, then `python -I tools\build_ru.py build` rewrites `ru/` (and the language links in the English pages).
-- `assets/events.js` switches its own texts (booking topic, email draft, form status line) to Russian on pages with `<html lang="ru">`, and keeps `/ru/book/` and `/ru/thanks/` working.
-- `/ru/book/` asks Google for its Russian booking page (`hl=ru`); the booking itself is the same calendar.
+| URL | What's there |
+|---|---|
+| `/ru/` | One long page: an example call, the three services, an example chat, kinds of business it fits, the four steps of our work, a quick poll, the free call, FAQ |
+| `/ru/book/` | The same Google Calendar booking page, in Russian (`hl=ru`), and the note form with Russian topics |
+| `/ru/thanks/` | Thank-you page; not indexed |
+| `/ru/privacy/`, `/ru/terms/`, `/ru/cookies/` | Translations of the legal pages; a line at the top says the English version is the one that counts |
+
+- Copy rules: no country or state, no industry jargon (no "PMS"), no clients, cases, prices or results. The call is with Георгий.
+- Every English page links to the Russian site ("Русский" in the header, the menu and the footer): to the matching page where there is one (home, booking, thanks, legal pages), otherwise to `/ru/`. Only the legal pages carry `hreflang` alternates, because only they are the same page in both languages.
+- **Don't edit files in `ru/` by hand.** `tools/build_ru.py`, kept outside this repo next to the link-preview template, writes them: the home, booking and thanks pages from `tools/ru_pages.py`, the legal pages translated from the English ones with `tools/ru/legal.json`. After changing an English legal page: `python -I tools\build_ru.py extract` lists texts without a translation, translate them, then `python -I tools\build_ru.py build`.
+- `assets/events.js` uses Russian texts and topics on pages with `<html lang="ru">`: topics `chatbot`, `calls`, `automation`, `other`; the poll sends `vote_calls`, `vote_chatbot`, `vote_automation`, `vote_none`, `vote_other`. Other events are the same as in English; the page path tells the languages apart.
 - Link previews for the Russian pages are in `assets/og/ru/`.
-- Analytics events are the same in both languages; the page path tells them apart.
 
 ## Assets
 
@@ -140,4 +145,4 @@ From the repo root: `python -m http.server 8080`, then open http://localhost:808
 - GitHub Pages runs Jekyll here, so Markdown files you add to this repo get published as pages on delegateasy.com. Keep internal notes somewhere else.
 - No testimonials, case studies, client logos, result numbers or product screenshots until they are real.
 - Every image needs alt text that says what's in it.
-- A new page also needs: a title and description, OG tags and an image, breadcrumbs plus the `BreadcrumbList` block in `<head>`, a line in `sitemap.xml`, and its Russian counterpart (add it to `PAGES` in `tools/build_ru.py`).
+- A new page also needs: a title and description, OG tags and an image, breadcrumbs plus the `BreadcrumbList` block in `<head>`, a line in `sitemap.xml`, and a "Русский" link (add the page to `EN_PAGES` in `tools/build_ru.py`).
