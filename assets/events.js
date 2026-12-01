@@ -193,32 +193,42 @@
     cards.forEach(function (card) { observer.observe(card); });
   }
 
-  /* Home: one anonymous vote per page load. */
+  /* Home: an anonymous poll. The visitor can switch to another answer; each answer is
+     counted at most once per page load, so clicking back and forth doesn't inflate it. */
   function initPulse() {
     var pulse = document.querySelector('[data-pulse]');
     if (!pulse) return;
     pulse.hidden = false;
-    var voted = false;
+    var counted = {};
     pulse.addEventListener('click', function (event) {
       var button = event.target.closest('[data-vote]');
-      if (!button || voted) return;
-      voted = true;
+      if (!button) return;
       var vote = button.getAttribute('data-vote');
-      track('vote_' + vote);
+      if (!counted[vote]) {
+        counted[vote] = true;
+        track('vote_' + vote);
+      }
       pulse.querySelectorAll('[data-vote]').forEach(function (other) {
-        other.disabled = true;
         other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
       });
       var thanks = pulse.querySelector('[data-pulse-thanks]');
       if (!thanks) return;
       var link = thanks.querySelector('a[href^="' + PREFIX + '/book/"]');
-      if (link && vote !== 'none' && vote !== 'other') {
-        link.setAttribute('data-topic', vote);
-        link.setAttribute('data-umami-event-topic', vote);
-        if (window.daAttr) link.setAttribute('href', window.daAttr.withParams(PREFIX + '/book/', vote));
+      if (link) {
+        var topic = vote !== 'none' && vote !== 'other' ? vote : '';
+        if (topic) {
+          link.setAttribute('data-topic', topic);
+          link.setAttribute('data-umami-event-topic', topic);
+        } else {
+          link.removeAttribute('data-topic');
+          link.removeAttribute('data-umami-event-topic');
+        }
+        link.setAttribute('href', window.daAttr ? window.daAttr.withParams(PREFIX + '/book/', topic) : PREFIX + '/book/');
       }
-      thanks.hidden = false;
-      thanks.focus();
+      if (thanks.hidden) {
+        thanks.hidden = false;
+        thanks.focus();
+      }
     });
   }
 

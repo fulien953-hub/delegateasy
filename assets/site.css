@@ -943,8 +943,9 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .card__would { color: var(--muted); }
 
 .card__who {
-  color: var(--muted);
+  color: var(--ink);
   font-size: 0.9375rem;
+  font-weight: 650;
 }
 
 .card__links {

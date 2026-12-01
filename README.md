@@ -93,7 +93,7 @@ The same events go to Umami and GA4 once their IDs are set. Locally nothing is s
 | `offer_approvals_view`, `offer_deadlines_view`, `offer_notice_view` | A home card is at least half on screen for 1 second, once per load | `position` (1–3; the card order is shuffled on every load) |
 | `offer_approvals_click`, `offer_deadlines_click`, `offer_notice_click` | Click to an automation page | `location`: `home_card` / `nav` / `cross_link` / `footer`; `position` for cards |
 | `offer_approvals_book`, `offer_deadlines_book`, `offer_notice_book` | "Talk to us about this" on a card, or a booking button on an automation page | `location`: `home_card` / `offer_hero` / `offer_page`; `position` for cards |
-| `vote_approvals`, `vote_deadlines`, `vote_notice`, `vote_calls`, `vote_none`, `vote_other` | A vote in the home poll, once per load | none |
+| `vote_approvals`, `vote_deadlines`, `vote_notice`, `vote_calls`, `vote_none`, `vote_other` | An answer in the home poll. The visitor can switch answers; each answer counts once per load | none |
 | `cta_book_click` | Any other booking button | `location`: `header` / `hero` / `call_assistant` / `pulse` / `call_block` / `final` / `about` / `404` / `book_fallback`; `topic` when known |
 | `forward_click` | "Forward this page" on an automation page | `offer` |
 | `faq_open` | A FAQ question opened | `q`: `access` / `price` / `calls` / `legal` / `data` |
